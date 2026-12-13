@@ -1,7 +1,27 @@
-# @jrmc/adonis-queue-dashboard
+<p align="center">
+  <a href="#installation">
+    <img src="./jrmc.svg" alt="JRMC logo" width="96" height="96">
+  </a>
+</p>
 
-A standalone dashboard for AdonisJS 7 and `@adonisjs/queue` 0.6.2 or 0.7.x.
-It reads existing Redis or Database queue storage without an additional history database.
+<h1 align="center">Adonis Queue Dashboard</h1>
+
+<p align="center">
+  Monitor jobs in existing Redis or database queues with a standalone dashboard for AdonisJS 7 and <code>@adonisjs/queue</code> 0.6.2 or 0.7.x. No additional history database is required.
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@jrmc/adonis-queue-dashboard"><img src="https://img.shields.io/npm/v/@jrmc/adonis-queue-dashboard" alt="npm version"></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/node/v/@jrmc/adonis-queue-dashboard" alt="Node.js version"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/npm/l/@jrmc/adonis-queue-dashboard" alt="License"></a>
+</p>
+
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#dashboard-options">Dashboard options</a>
+</p>
+
 Vue 3, Tailwind CSS 4, and Reka UI assets are compiled into the package: the host
 application needs no frontend framework or Vite configuration.
 The dashboard automatically follows the system light or dark theme, including changes

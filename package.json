@@ -50,6 +50,7 @@
     "prepack": "npm run build",
     "prepublishOnly": "npm run typecheck && npm run lint && npm test",
     "demo": "node examples/demo/server.mjs",
+    "release": "release-it",
     "test:package": "node scripts/check_package.mjs",
     "copy:templates": "copyfiles \"stubs/**/*.stub\" build",
     "quick:test": "node --import=@poppinss/ts-exec --enable-source-maps bin/test.ts",
@@ -114,7 +115,29 @@
     "del-cli": "7.0.0",
     "@poppinss/ts-exec": "1.5.0",
     "@japa/browser-client": "2.3.0",
-    "@adonisjs/tsconfig": "2.0.0"
+    "@adonisjs/tsconfig": "2.0.0",
+    "@release-it/conventional-changelog": "12.0.2",
+    "release-it": "21.2.0"
+  },
+  "release-it": {
+    "git": {
+      "commitMessage": "chore(release): ${version}",
+      "tagName": "v${version}"
+    },
+    "github": {
+      "release": true
+    },
+    "npm": {
+      "stage": true,
+      "skipChecks": true
+    },
+    "plugins": {
+      "@release-it/conventional-changelog": {
+        "preset": {
+          "name": "angular"
+        }
+      }
+    }
   },
   "publishConfig": {
     "access": "public"

@@ -7,7 +7,7 @@
 <h1 align="center">Adonis Queue Dashboard</h1>
 
 <p align="center">
-  Monitor jobs in existing Redis or database queues with a standalone dashboard for AdonisJS 7 and <code>@adonisjs/queue</code> 0.6.2 or 0.7.x. No additional history database is required.
+  Monitor jobs in existing Redis or database queues with a standalone dashboard for AdonisJS 7 and <code>@adonisjs/queue</code> 0.6.2, 0.7.x, or 0.8.x. No additional history database is required.
 </p>
 
 <p align="center">
@@ -27,9 +27,9 @@ application needs no frontend framework or Vite configuration.
 The dashboard automatically follows the system light or dark theme, including changes
 made while it is open.
 
-Internal storage readers recognize `@boringnode/queue` 0.6.0 and stable 0.9.x releases.
-The 0.9 storage family was audited against 0.9.0 and 0.9.1; new minor versions and
-prereleases require a separate compatibility review.
+Internal storage readers recognize `@boringnode/queue` 0.6.0, stable 0.9.x releases,
+and stable 0.10.x releases starting at 0.10.1.
+New minor versions and prereleases require a separate compatibility review.
 Unknown storage versions fall back to the public Queue API.
 
 ![Jobs in light mode showing the emails queue, job counts, and the jobs table](docs/images/dashboard-jobs.png)
@@ -40,7 +40,7 @@ Unknown storage versions fall back to the public Queue API.
 
 ## Installation
 
-Requires Node.js 24 or later, AdonisJS 7, and `@adonisjs/queue` 0.6.2 or 0.7.x.
+Requires Node.js 24 or later, AdonisJS 7, and `@adonisjs/queue` 0.6.2, 0.7.x, or 0.8.x.
 The host application must have a working Redis or Lucid connection for the chosen driver.
 
 Install the dashboard from npm and run its configure hook with one command:
@@ -57,7 +57,7 @@ available; it does not mount routes or create tables or connections.
 
 ### Configure `@adonisjs/queue`
 
-When upgrading an existing app to Queue 0.7.0 (Boring Queue 0.9.0), stop every process running the old
+When upgrading an existing app from Queue 0.6.2 to 0.7.x or 0.8.x, stop every process running the old
 version (HTTP server, workers, and scheduler), then run the Queue storage migrations before restarting them:
 
 ```sh
@@ -68,10 +68,14 @@ Follow [Queue's upgrade instructions](https://docs.adonisjs.com/guides/digging-d
 for SQL schema migrations and any database timezone options. The dashboard never
 migrates storage itself. Queue 0.7.0 requires `@adonisjs/core` 7.6 or later.
 
+Queue 0.8.0 also requires `@adonisjs/core` 7.6 or later. Upgrading from Queue 0.7.x
+to 0.8.0 requires no storage migration. See the [Queue 0.8.0 release notes](https://github.com/adonisjs/queue/releases/tag/v0.8.0)
+for Redis rollout and OpenTelemetry requirements.
+
 If Queue is not installed yet, install and configure the supported version:
 
 ```sh
-node ace add @adonisjs/queue@0.7.0
+node ace add @adonisjs/queue@0.8.0
 ```
 
 Choose the Database or Redis driver during setup. If Queue is already installed
@@ -234,8 +238,8 @@ schedules: { enabled: true },
 ```
 
 This grants read access to all schedules on that adapter, including lookup by ID.
-`allowedQueues` does not restrict schedules: Boring 0.6.0 and 0.9.x store no queue on a
-schedule. The worker resolves the queue from the job class when dispatching.
+Schedule access is scoped to the adapter independently of `allowedQueues`.
+The worker resolves the queue from the job class when dispatching.
 The Schedules tab filters by adapter and active/paused status and displays cron
 or interval, timezone, next run, recorded runs, boundaries, and run limit.
 Payloads follow the same redaction policy as jobs.
@@ -267,7 +271,7 @@ adapter supports it and schedules are enabled.
 An active schedule can have no next run after reaching its limit or end boundary.
 There is no stored link from a schedule to individual job executions in this version.
 Schedule details expose **Pause**, **Resume**, **Run now**, and **Delete schedule**.
-Actions are enabled by default with `@adonisjs/queue` 0.7.x / Boring Queue 0.9.x
+Actions are enabled by default with `@adonisjs/queue` 0.7.x and 0.8.x on supported storage versions
 for adapters with schedule access enabled. Queue 0.6.2 retains consultation access;
 its Schedule API cannot target an adapter explicitly. Unknown storage versions
 also keep actions disabled. Delete
@@ -317,12 +321,12 @@ The demo shows job details with the payload hidden by the host's redaction polic
 
 ## Capabilities and limitations
 
-| Driver                         | Counts and listing           | Details                                 | Limitations                                                            |
-| ------------------------------ | ---------------------------- | --------------------------------------- | ---------------------------------------------------------------------- |
-| Redis / Boring 0.6.0, 0.9.x    | All states, bounded pages    | Public `getJob()` with storage overlays | Pages can change; active scans have no chronological order             |
-| Database / Boring 0.6.0, 0.9.x | All states, pagination by ID | Public `getJob()`                       | Targets SQLite and PostgreSQL; explicit table/connection configuration |
-| Sync                           | Unavailable                  | Unavailable                             | Immediate execution without storage                                    |
-| Unknown Boring version         | Fallback: `pending` count    | Public lookup by ID                     | Internal listing disabled                                              |
+| Driver                               | Counts and listing           | Details                                 | Limitations                                                            |
+| ------------------------------------ | ---------------------------- | --------------------------------------- | ---------------------------------------------------------------------- |
+| Redis / supported Boring versions    | All states, bounded pages    | Public `getJob()` with storage overlays | Pages can change; active scans have no chronological order             |
+| Database / supported Boring versions | All states, pagination by ID | Public `getJob()`                       | Targets SQLite and PostgreSQL; explicit table/connection configuration |
+| Sync                                 | Unavailable                  | Unavailable                             | Immediate execution without storage                                    |
+| Unknown Boring version               | Fallback: `pending` count    | Public lookup by ID                     | Internal listing disabled                                              |
 
 The `completed` and `failed` counts describe **retained jobs**, not historical
 totals. Jobs may be deleted automatically after completion according to

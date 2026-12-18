@@ -7,8 +7,8 @@ export function queueScheduleAccess(
   adapter: PublicAdapter,
 ): ScheduleAccess | undefined {
   if (!supportsQueueScheduleActions(version)) return undefined
-  // Queue 0.6.2 exposes a one-argument find(). Only the supported 0.9 storage
-  // family is paired with Queue's adapter-aware API. Keep its type local so
+  // Queue 0.6.2 exposes a one-argument find(). The newer storage families
+  // are paired with Queue's adapter-aware API. Keep its type local so
   // consumers using the older, read-only API can still compile the package.
   const schedules = Schedule as unknown as {
     find(id: string, options: { adapter: () => PublicAdapter }): ReturnType<ScheduleAccess>

@@ -2,13 +2,13 @@ import { createRequire } from 'node:module'
 import { readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 
-// Storage layouts audited against 0.6.0, 0.9.0 and 0.9.1.
-// Accept stable patches of the audited 0.9 storage family, but require a new
-// audit for other minor versions and prereleases.
-export const supportedQueueStorageVersions = ['0.6.0', '0.9.x'] as const
+// Accept stable patches of the audited storage families used by AdonisJS Queue.
+export const supportedQueueStorageVersions = ['0.6.0', '0.9.x', '>=0.10.1 <0.11.0'] as const
 
 export function supportsQueueScheduleActions(version: string): boolean {
-  return /^0\.9\.(?:0|[1-9]\d*)(?:\+[\da-zA-Z-]+(?:\.[\da-zA-Z-]+)*)?$/.test(version)
+  return /^0\.(?:9\.(?:0|[1-9]\d*)|10\.[1-9]\d*)(?:\+[\da-zA-Z-]+(?:\.[\da-zA-Z-]+)*)?$/.test(
+    version,
+  )
 }
 
 export function supportsQueueStorage(version: string): boolean {

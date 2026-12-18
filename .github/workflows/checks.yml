@@ -1,5 +1,8 @@
 name: Checks
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_call:
 jobs:
   test:
     # Playwright 1.60 does not support Ubuntu 26.04 yet.
